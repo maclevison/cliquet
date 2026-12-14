@@ -49,7 +49,8 @@ pipeline {
                   rc = sh(returnStatus: true, label: name, script: "set -eu\ncd '${dir}'\n${c.run}")
                 }
                 if (c.type == 'cliquet') {
-                  def out = "${dir}/${c.output ?: 'cliquet.json'}"
+                  def rel = c.output ?: 'cliquet.json'
+                  def out = (dir == '.') ? rel : "${dir}/${rel}"
                   def summary = "Cliquet: ficheiro ${out} não produzido (rc=${rc})."
                   def text = ''
                   if (fileExists(out)) {
