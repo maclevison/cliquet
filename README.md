@@ -7,8 +7,10 @@
 **The quality ratchet for TypeScript/JavaScript.** Cliquet turns your project's quality metrics into a one-way street: they can improve or stay the same — **never regress**. One command, nine quality gates, a single versioned baseline, and a CI that blocks any step backward.
 
 ```bash
-npx cliquet init && npx cliquet check
+npx @craverlab/cliquet init && npx @craverlab/cliquet check
 ```
+
+> Always use the scoped name with `npx` unless Cliquet is installed in the project: the unscoped `cliquet` package name is not published on npm, so `npx cliquet` would download whatever someone registers under it. After `npm install --save-dev @craverlab/cliquet`, `npx cliquet` resolves to the local binary.
 
 Cliquet orchestrates the tools your project already uses (ESLint, Prettier, Biome, tsc, Vitest, Jest), adds its own built-in checks (security, duplication, complexity, file size, bundle size), compares everything against a baseline committed to your repo, and fails your CI when any metric gets worse.
 
