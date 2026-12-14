@@ -8,3 +8,6 @@ coverage/
 
 # local planning docs
 docs/superpowers/
+
+# fábrica
+cliquet.json

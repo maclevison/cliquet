@@ -1,0 +1,5 @@
+# Ficheiros que definem o que conta como "verde" — revisão do responsável obrigatória.
+/Jenkinsfile          @maclevison
+/.factory/            @maclevison
+/cliquet.baseline.json @maclevison
+/.github/             @maclevison
