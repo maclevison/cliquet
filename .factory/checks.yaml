@@ -1,0 +1,18 @@
+# Checks da fábrica para o Cliquet (Jenkins e Executor de Checks correm exatamente isto).
+# Alterações a este ficheiro exigem revisão do code owner.
+checks:
+  - name: install
+    run: npm ci
+    fail_fast: true
+  - name: typecheck
+    run: npm run typecheck
+  - name: unit-tests
+    run: npm test
+  - name: build
+    run: npm run build
+  # O Cliquet verifica-se a si próprio com o build acabado de gerar (mesma lógica do script `quality`).
+  # Sem ESLint/Prettier configurados, os gates de estilo e análise estática ficam `skip` (registado no check).
+  - name: cliquet
+    type: cliquet
+    run: node dist/cli.js check --timeout 600 --format json > cliquet.json
+    output: cliquet.json
